@@ -149,3 +149,12 @@ To run it without approval prompts, allow its terminal commands in VS Code setti
 | [`.github/skills/api-oas/`](./.github/skills/api-oas/SKILL.md) | Copilot skill for writing and editing OAS files |
 | [`.github/agents/api-webapi-generator.agent.md`](./.github/agents/api-webapi-generator.agent.md) | Copilot agent that builds an API end to end from a prompt |
 | `APIs/` | Generated Web API projects |
+
+## Generate and run the APIs
+Use following command to generate the dotnet webcore APIs:
+
+`./generate-webapi.sh features/BookingSystemOAS.yaml`
+
+Use following command to run the dotnet dotnet webcore APIs:
+
+`bash ./run.sh BookingSystem`

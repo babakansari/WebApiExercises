@@ -2,7 +2,7 @@
 # Generate an ASP.NET Core Web API from an OAS file using openapi-generator-cli.
 # Usage: ./generate-webapi.sh <oas-file> [packageName] [outputDir]
 #   e.g. ./generate-webapi.sh features/GroundEventOAS.yaml
-#        -> package GroundEvent.Api, project in APIs/GroundEvent.Api/src
+#        -> package GroundEvent.Dotnet.Api, project in APIs/GroundEvent.Dotnet.Api/src
 set -euo pipefail
 
 if [[ $# -lt 1 || "$1" == "-h" || "$1" == "--help" ]]; then
@@ -28,9 +28,13 @@ BASE_NAME="${BASE_NAME%.*}"
 BASE_NAME="$(printf '%s' "$BASE_NAME" | sed -E 's/[._-]?(oas|OAS|openapi|OpenApi|OpenAPI|swagger|Swagger)$//')"
 FEATURE="$(printf '%s' "$BASE_NAME" | awk -F'[-_. ]+' '{ for (i = 1; i <= NF; i++) printf "%s%s", toupper(substr($i,1,1)), substr($i,2) }')"
 
-# Package/namespace precedence: CLI argument > info.x-package-name in the OAS file > <Feature>.Api
+# Package/namespace precedence: CLI argument > info.x-package-name in the OAS file > <Feature>.Dotnet.Api
 OAS_PACKAGE_NAME="$(sed -nE 's/^[[:space:]]+x-package-name:[[:space:]]*["'"'"']?([A-Za-z0-9_.]+)["'"'"']?[[:space:]]*$/\1/p' "$OAS_FILE" | head -1)"
-PACKAGE_NAME="${2:-${OAS_PACKAGE_NAME:-${FEATURE}.Api}}"
+# x-package-name is language-neutral (e.g. Foo.Api); give it the .NET suffix (Foo.Dotnet.Api).
+if [[ -n "$OAS_PACKAGE_NAME" && "$OAS_PACKAGE_NAME" != *.Dotnet.Api ]]; then
+  OAS_PACKAGE_NAME="${OAS_PACKAGE_NAME%.Api}.Dotnet.Api"
+fi
+PACKAGE_NAME="${2:-${OAS_PACKAGE_NAME:-${FEATURE}.Dotnet.Api}}"
 OUTPUT_DIR="${3:-APIs/${PACKAGE_NAME}}"
 
 echo "OAS file : $OAS_FILE"

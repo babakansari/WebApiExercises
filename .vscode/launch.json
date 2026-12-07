@@ -6,9 +6,9 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build-generated-apis",
-      "program": "${workspaceFolder}/APIs/${input:apiName}.Api/src/bin/Debug/net10.0/${input:apiName}.Api.dll",
-      "cwd": "${workspaceFolder}/APIs/${input:apiName}.Api/src",
-      "launchSettingsFilePath": "${workspaceFolder}/APIs/${input:apiName}.Api/src/Properties/launchSettings.json",
+      "program": "${workspaceFolder}/APIs/${input:apiName}.Dotnet.Api/src/bin/Debug/net10.0/${input:apiName}.Dotnet.Api.dll",
+      "cwd": "${workspaceFolder}/APIs/${input:apiName}.Dotnet.Api/src",
+      "launchSettingsFilePath": "${workspaceFolder}/APIs/${input:apiName}.Dotnet.Api/src/Properties/launchSettings.json",
       "launchSettingsProfile": "OpenAPI",
       "stopAtEntry": false,
       "justMyCode": true,
@@ -31,7 +31,7 @@
     {
       "id": "apiName",
       "type": "promptString",
-      "description": "Enter the App name to debug, i.e. the <Name> part of the APIs/<Name>.Api folder (without the .Api suffix)",
+      "description": "Enter the App name to debug, i.e. the <Name> part of the APIs/<Name>.Dotnet.Api folder (without the .Dotnet.Api suffix)",
       "default": ""
     }
   ]
