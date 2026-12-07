@@ -1,0 +1,23 @@
+{
+  "name": "__NPM_NAME__",
+  "version": "0.1.0",
+  "description": "__PACKAGE_NAME__ - Fastify + TypeScript API generated from openapi/openapi.yaml",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "generate": "tsx scripts/generate.ts && prettier --write src/generated src/handlers test/generated",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm test"
+  }
+}
