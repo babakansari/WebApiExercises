@@ -157,4 +157,4 @@ Use following command to generate the dotnet webcore APIs:
 
 Use following command to run the dotnet dotnet webcore APIs:
 
-`bash ./run.sh BookingSystem`
+`bash ./run-webapi.sh BookingSystem`

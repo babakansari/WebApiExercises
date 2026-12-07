@@ -20,7 +20,7 @@
       }
     },
     {
-      "name": "Attach to running API (./run.sh)",
+      "name": "Attach to running API (./run-webapi.sh)",
       "type": "coreclr",
       "request": "attach",
       "processId": "${command:pickProcess}",
