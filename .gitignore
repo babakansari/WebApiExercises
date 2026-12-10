@@ -1,5 +1,6 @@
 # Build output
 [Bb]in/
+!/APIs/MiniApex.Node.Api/infra/bin/
 [Oo]bj/
 [Dd]ebug/
 [Dd]ebugPublic/
