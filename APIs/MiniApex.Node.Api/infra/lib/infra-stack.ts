@@ -7,6 +7,7 @@ export class InfraStack extends cdk.Stack {
     super(scope, id, props);
 
     new dynamodb.TableV2(this, 'ProductPrices', {
+      tableName: 'ProductPrices',
       partitionKey: { name: 'sku', type: dynamodb.AttributeType.STRING },
       billing: dynamodb.Billing.onDemand(),
       removalPolicy: cdk.RemovalPolicy.RETAIN,

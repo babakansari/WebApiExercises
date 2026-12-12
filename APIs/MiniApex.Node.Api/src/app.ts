@@ -34,7 +34,9 @@ export async function buildApp(config: Config = loadConfig()): Promise<FastifyIn
     await app.register(cors, { origin: origins.includes('*') ? true : origins });
   }
   await app.register(rateLimit, { max: config.RATE_LIMIT_MAX, timeWindow: '1 minute' });
-  await app.register(problemDetailsPlugin);
+  await app.register(problemDetailsPlugin, {
+    exposeServerErrors: config.NODE_ENV === 'development',
+  });
   await app.register(authPlugin, { config });
 
   // Keep the published contract unchanged; adapt the local UI to the running server.

@@ -19,8 +19,13 @@ function sendProblem(reply: FastifyReply, request: FastifyRequest, problem: Prob
 
 const pathOf = (url: string) => url.split('?')[0] ?? url;
 
-export const problemDetailsPlugin = fp(
-  (app) => {
+export interface ProblemDetailsOptions {
+  /** Include the real message of 500 errors in `detail` (development only; leaks internals). */
+  exposeServerErrors?: boolean;
+}
+
+export const problemDetailsPlugin = fp<ProblemDetailsOptions>(
+  (app, { exposeServerErrors = false }) => {
     app.setNotFoundHandler((request, reply) =>
       sendProblem(reply, request, {
         type: 'about:blank',
@@ -42,8 +47,9 @@ export const problemDetailsPlugin = fp(
         type: 'about:blank',
         title: STATUS_CODES[status] ?? 'Error',
         status,
-        // Never leak internals of server errors (except deliberate 5xx such as 501/503 messages).
-        detail: status === 500 ? 'An unexpected error occurred.' : error.message,
+        // Never leak internals of server errors in production (deliberate 5xx such as 501/503 messages pass through).
+        detail:
+          status === 500 && !exposeServerErrors ? 'An unexpected error occurred.' : error.message,
         instance: pathOf(request.url),
         traceId: request.id,
         ...(error.validation && {

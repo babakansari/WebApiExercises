@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug generated API",
+      "name": "Debug dotnet API",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build-generated-apis",
@@ -20,6 +20,21 @@
       }
     },
     {
+      "name": "Debug node API",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/APIs/${input:nodeApiName}.Node.Api/src/server.ts",
+      "runtimeArgs": ["--import", "tsx", "--env-file-if-exists=.env"],
+      "cwd": "${workspaceFolder}/APIs/${input:nodeApiName}.Node.Api",
+      "skipFiles": ["<node_internals>/**", "${workspaceFolder}/**/node_modules/**"],
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Server listening at (https?://[^\\s\"]+)",
+        "uriFormat": "%s/docs"
+      }
+    },
+    {
       "name": "Attach to running API (./run-webapi.sh)",
       "type": "coreclr",
       "request": "attach",
@@ -33,6 +48,12 @@
       "type": "promptString",
       "description": "Enter the App name to debug, i.e. the <Name> part of the APIs/<Name>.Dotnet.Api folder (without the .Dotnet.Api suffix)",
       "default": ""
+    },
+    {
+      "id": "nodeApiName",
+      "type": "promptString",
+      "description": "Enter the App name to debug, i.e. the <Name> part of the APIs/<Name>.Node.Api folder (without the .Node.Api suffix)",
+      "default": "MiniApex"
     }
   ]
 }
