@@ -33,6 +33,11 @@ if a separate development frontend needs access.
 Requests are validated against the contract (params, query, headers, body) and responses are serialized through
 their schemas, so undeclared fields never leak. Errors use `application/problem+json` (RFC 9457).
 
+## GraphQL
+
+`POST /graphql` exposes a `price(sku: String!)` query backed by the same DynamoDB table as `GET /v1/prices/{sku}`,
+with the same bearer authentication. When `DOCS_ENABLED=true`, the GraphiQL explorer is served at `/graphiql`.
+
 ## Authentication
 
 Operations secured in the contract require an OAuth 2.0 / OIDC bearer JWT, validated with `jose` against `JWKS_URI`,

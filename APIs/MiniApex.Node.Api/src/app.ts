@@ -10,6 +10,7 @@ import { meta } from './generated/meta.js';
 import { registerRoutes, schemas } from './generated/routes.js';
 import { handlers } from './handlers/index.js';
 import { authPlugin } from './plugins/auth.js';
+import { graphqlPlugin } from './plugins/graphql.js';
 import { problemDetailsPlugin } from './plugins/problem-details.js';
 
 const specPath = fileURLToPath(new URL('../openapi/openapi.yaml', import.meta.url));
@@ -38,6 +39,7 @@ export async function buildApp(config: Config = loadConfig()): Promise<FastifyIn
     exposeServerErrors: config.NODE_ENV === 'development',
   });
   await app.register(authPlugin, { config });
+  await app.register(graphqlPlugin, { graphiql: config.DOCS_ENABLED });
 
   // Keep the published contract unchanged; adapt the local UI to the running server.
   if (config.DOCS_ENABLED) {
